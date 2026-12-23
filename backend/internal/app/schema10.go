@@ -1,6 +1,0 @@
-package app
-
-const Schema10 = `
-ALTER TABLE push_prefs ADD COLUMN IF NOT EXISTS reels BOOLEAN NOT NULL DEFAULT true;
-ALTER TABLE reels ADD COLUMN IF NOT EXISTS notified_at TIMESTAMPTZ;
-`
