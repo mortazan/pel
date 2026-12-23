@@ -1,0 +1,74 @@
+/* =====================================================================
+   نسخه ۱.۳۶ — کارت لیست پخش بزرگ‌تر با نوار یک‌رنگ، جعبه متن ذوزنقه‌ای
+   چسبیده به نوار پخش، تغییر تم یک‌جا و بی‌لگ، اصلاح رنگ‌های پلیر در تم روشن.
+   این فایل بعد از light.css می‌آید.
+   ===================================================================== */
+
+/* ---------- تغییر تم: یک‌جا و بدون انتقال جداگانه برای هر جزء ---------- */
+html.theme-switch *,html.theme-switch *::before,html.theme-switch *::after{transition:none!important}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s;animation-timing-function:ease}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* ---------- کارت لیست پخش: کمی بزرگ‌تر از کارت ویدئو ---------- */
+.car>.plc.pmo,.car-lists .car>.plc.pmo{flex:0 0 clamp(214px,18.6vw,258px)}
+.pl-grid{grid-template-columns:repeat(auto-fill,minmax(214px,1fr));gap:20px 16px}
+@media(min-width:1500px){.pl-grid{grid-template-columns:repeat(auto-fill,minmax(236px,1fr))}}
+.plc.pmo{border-radius:18px}
+
+/* نوار پایین یک‌رنگ (بدون گرادیان و سایه دو‌تکه) */
+.plc.pmo .pmo-band,html[data-theme=light] .plc.pmo .pmo-band{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:11px 12px 12px;
+  background:var(--card);border-top:0;box-shadow:none}
+.plc.pmo .pmo-band::before{content:none}
+.pmo-top{display:flex;align-items:center;gap:10px;min-width:0}
+.plc.pmo h3,.car>.plc.pmo h3{flex:1;min-width:0;margin:0;font-size:15.5px;font-weight:800;line-height:1.55}
+.pmo-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pmo-meta span{display:inline-flex;align-items:center;gap:5px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pmo-meta svg{flex:none;opacity:.8}
+.pmo-d{direction:ltr}
+.plc.pmo .qp.lp{width:36px;height:36px}
+@media(max-width:760px){
+  /* در گوشی همچنان دو کارت کامل کنار هم */
+  .car>.plc.pmo,.car-lists .car>.plc.pmo{flex-basis:calc((100% - 12px) / 2)}
+  .pl-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px 10px!important}
+  .plc.pmo .pmo-band,html[data-theme=light] .plc.pmo .pmo-band{padding:8px 9px 9px;gap:4px}
+  .plc.pmo h3,.car>.plc.pmo h3{font-size:13.5px}
+  .pmo-meta{font-size:11.5px}
+  .pmo-meta svg{width:11px;height:11px}
+  .plc.pmo .qp.lp{width:30px;height:30px}
+}
+
+/* ---------- جعبه متن دسکتاپ: ذوزنقه تیره چسبیده به لبه بالای نوار پخش ---------- */
+@media(min-width:761px){
+  .gbar-ly{bottom:calc(100% - 1px);width:min(540px,58%);padding:9px 40px 7px;border-radius:0;border:0;box-shadow:none;
+    background:none;-webkit-backdrop-filter:none;backdrop-filter:none;isolation:isolate}
+  /* زمینه ذوزنقه: پایین پهن‌تر و بالا کمی باریک‌تر، گوشه‌های گرد */
+  .gbar-ly::before{content:"";position:absolute;inset:0 0 -1px;z-index:-1;border-radius:18px 18px 4px 4px;
+    transform:perspective(220px) rotateX(16deg);transform-origin:50% 100%;
+    background:linear-gradient(180deg,rgba(var(--tint),.30),rgba(var(--tint),.22)),rgba(6,8,11,.9);
+    -webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);
+    border:1px solid rgba(255,255,255,.12);border-bottom:0;box-shadow:0 -10px 26px -12px rgba(0,0,0,.55)}
+  .gbar-ly::after{content:none}
+  body[data-bar="full"][data-bar-ly] .main{padding-bottom:176px}
+}
+
+/* ---------- تم روشن: پلیر صوتی ---------- */
+/* موج روشن و بخش پخش‌شده قرمز تیره */
+html[data-theme=light] .gbar,html[data-theme=light] .gpill{--wave-on:#8e1119;--wave-off:rgba(255,255,255,.55);--wave-buf:rgba(255,255,255,.8)}
+html[data-theme=light] .gpill-pr{background:linear-gradient(90deg,#8e1119 var(--pct,0%),rgba(255,255,255,.4) var(--pct,0%))}
+/* متن شعر سفید */
+html[data-theme=light] .gbar .gly-roll p.cur{color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+html[data-theme=light] .gbar .gly-roll p.nx{color:rgba(255,255,255,.85)}
+html[data-theme=light] .gbar-ly,html[data-theme=light] .gbar-ly p{color:#fff}
+/* کلیدهای فعال (متن، تصادفی، تکرار) و میله‌های متحرک کنار عنوان: سفید */
+html[data-theme=light] .gbar .rt button.on,html[data-theme=light] .gbar .bt button.on{color:#fff;background:rgba(255,255,255,.18)}
+html[data-theme=light] .gbar .geq,html[data-theme=light] .gpill .geq{color:#fff}
+html[data-theme=light] .gbar .rate-pop button.on{color:#fff;background:rgba(255,255,255,.16)}
+/* کلید پخش سفید با آیکون تیره (در نوار کامل و حالت فشرده) */
+html[data-theme=light] .gbar .bt .pp,html[data-theme=light] .gpill .pp{background:#fff;color:#14110c}
+
+/* ---------- تم روشن: کلید بازگشت به بالا روی زمینه تیره ---------- */
+html[data-theme=light] .totop{color:#fff}
+html[data-theme=light] .totop-fg{stroke:#fff}
+html[data-theme=light] .totop-bg{stroke:rgba(255,255,255,.2)}
+html[data-theme=light] .totop:hover{background:var(--ac);color:#fff}
+html[data-theme=light] .totop:hover .totop-fg{stroke:#fff}

@@ -1,0 +1,43 @@
+# reverse proxy تولید؛ دامنه از متغیر DOMAIN در فایل .env می‌آید.
+{$DOMAIN} {
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	# هوک‌های داخلی SRS نباید از بیرون در دسترس باشند
+	handle /hooks/* {
+		respond 404
+	}
+
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+
+	# فایل‌های خصوصی کتابخانه رسانه، فایل‌های اصلی آثار و آپلودهای نیمه‌کاره عمومی نیستند؛
+	# فقط مدیر از راه /api/admin/library/... (با بررسی نشست) به آن‌ها دسترسی دارد.
+	@private_media path /media/private/* /media/src/* /media/uploads/*
+	handle @private_media {
+		respond 404
+	}
+
+	# فایل‌های رسانه مستقیم از دیسک (بدون عبور از برنامه Go)؛ با CDN همین مسیر کش می‌شود
+	handle_path /media/* {
+		root * /srv/media
+		header Cache-Control "public, max-age=86400, stale-while-revalidate=604800"
+		header X-Content-Type-Options nosniff
+		file_server
+	}
+
+	# HLS پخش زنده (هم‌مبدأ و روی HTTPS، تا مرورگر Mixed Content را مسدود نکند)
+	handle_path /hls/* {
+		reverse_proxy srs:8080
+	}
+
+	handle {
+		reverse_proxy web:3000
+	}
+}
